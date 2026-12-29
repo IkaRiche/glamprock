@@ -376,7 +376,11 @@
       <form class="form" id="enquiry-form">
         <div>
           <label for="f-name">Your name</label>
-          <input id="f-name" autocomplete="name" placeholder="Anna Petrova">
+          <input id="f-name" required autocomplete="name" placeholder="Anna Petrova">
+        </div>
+        <div>
+          <label for="f-email">Your email</label>
+          <input id="f-email" type="email" required autocomplete="email" placeholder="anna@example.com">
         </div>
         <div>
           <label for="f-country">Site country / region</label>
@@ -404,9 +408,10 @@
           <textarea id="f-msg" placeholder="Forest plot above a lake, existing glamping site with 4 domes, want one landmark unit for next season…"></textarea>
         </div>
         <div class="full">
-          <button class="btn btn-solid" type="submit">Copy my enquiry</button>
+          <button class="btn btn-solid" type="submit" id="send-btn">Send enquiry</button>
           <span id="copied" role="status"></span>
-          <p class="copy-note">This copies your enquiry as text, ready to paste into an email or message to us.</p>
+          <p class="copy-note">Sends straight to info@glamprock.eu. We reply to your email.</p>
+          <input id="f-website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         </div>
       </form>
     </div>
@@ -460,30 +465,23 @@
   occ.addEventListener('input', calc);
   calc();
 
-  // Enquiry copy
+  // Enquiry send
   document.getElementById('enquiry-form').addEventListener('submit', function(e){
     e.preventDefault();
     var v = function(id){ return document.getElementById(id).value.trim(); };
-    var text = 'GlampRock enquiry\n' +
-      'Name: ' + (v('f-name') || '—') + '\n' +
-      'Site: ' + (v('f-country') || '—') + '\n' +
-      'Interested in: ' + v('f-model') + '\n' +
-      'Units: ' + v('f-qty') + '\n' +
-      'About the site: ' + (v('f-msg') || '—');
-    var done = function(){
-      document.getElementById('copied').textContent = 'Copied — paste it into your email or message to us.';
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-    } else { fallback(); }
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); done(); }
-      catch(err){ document.getElementById('copied').textContent = text; }
-      document.body.removeChild(ta);
-    }
+    var btn = document.getElementById('send-btn'), note = document.getElementById('copied');
+    btn.disabled = true; note.textContent = 'Sending…';
+    fetch('/api/enquiry', {method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({name:v('f-name'), email:v('f-email'), country:v('f-country'),
+        model:v('f-model'), qty:v('f-qty'), message:v('f-msg'), website:v('f-website')})})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok && j.ok, j:j}; }); })
+      .then(function(x){
+        note.textContent = x.ok ? 'Sent — thank you. We will reply to your email.'
+          : 'Could not send just now — please email info@glamprock.eu directly.';
+        if (x.ok) e.target.reset();
+      })
+      .catch(function(){ note.textContent = 'Could not send just now — please email info@glamprock.eu directly.'; })
+      .finally(function(){ btn.disabled = false; });
   });
 })();
 </script>

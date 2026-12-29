@@ -1,0 +1,13 @@
+{
+  "name": "glamprock-mailer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-29",
+  "workers_dev": false,
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "info@glamprock.eu",
+      "allowed_sender_addresses": ["form@glamprock.eu"]
+    }
+  ]
+}
