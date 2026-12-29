@@ -11,11 +11,13 @@ export async function onRequestPost({ request, env }) {
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))
     return json({ ok: false, error: 'name and a valid email are required' }, 400);
   if (!env.MAILER) return json({ ok: false, error: 'mailer not bound' }, 503);
-  const res = await env.MAILER.fetch('https://mailer.internal/send', {
+  let res;
+  try { res = await env.MAILER.fetch('https://mailer.internal/send', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ name, email, country, model, qty, message }),
   });
+  } catch (e) { return json({ ok: false, error: 'mailer fetch: ' + String(e.message || e) }, 502); }
   const out = await res.json().catch(() => ({}));
   if (!res.ok || !out.ok) return json({ ok: false, error: out.error || 'send failed' }, 502);
   return json({ ok: true, messageId: out.messageId });

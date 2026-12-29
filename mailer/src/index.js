@@ -22,7 +22,7 @@ export default {
         to: 'info@glamprock.eu',
         from: { email: 'form@glamprock.eu', name: 'GlampRock website' },
         replyTo: d.email,
-        subject: `GlampRock enquiry — ${d.name} (${d.country || 'site tbc'})`,
+        subject: `GlampRock website enquiry — ${d.name} (${d.country || 'site tbc'})`,
         text,
       });
       return Response.json({ ok: true, messageId: r.messageId });
