@@ -37,8 +37,9 @@
   /* Nav */
   .nav{position:absolute;top:0;left:0;right:0;z-index:5;color:#f5efe1}
   .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
-  .wordmark{display:inline-flex;align-items:center;flex:0 0 auto;background:#f4f1ea;border-radius:12px;padding:8px 12px;text-decoration:none}
+  .wordmark{display:inline-flex;align-items:center;flex:0 0 auto;background:transparent;padding:8px 12px;text-decoration:none}
   .wordmark img{display:block;width:152px;height:auto;max-width:100%}
+  .nav .wordmark img{filter:drop-shadow(0 1px 2px #141a15) drop-shadow(0 1px 5px rgba(10,14,10,.65))}
   .wordmark:focus-visible{outline:3px solid #e8a54b;outline-offset:4px}
   .nav nav{display:flex;gap:6px;flex-wrap:wrap}
   .nav nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-size:.95rem;background:rgba(10,14,10,.28);backdrop-filter:blur(6px)}
@@ -171,7 +172,7 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="wordmark" href="#top" aria-label="GlampRock home"><img src="/assets/glamprock-logo.svg" alt="GlampRock" width="608" height="309"></a>
+    <a class="wordmark" href="#top" aria-label="GlampRock home"><img src="/assets/glamprock-on-dark.svg" alt="GlampRock" width="608" height="309"></a>
     <nav aria-label="Main">
       <a href="#models">Models</a>
       <a href="#inside">Inside</a>
@@ -430,7 +431,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="wordmark"><img src="/assets/glamprock-logo.svg" alt="GlampRock" width="608" height="309" loading="lazy"></span>
+    <span class="wordmark"><img src="/assets/glamprock-on-dark.svg" alt="GlampRock" width="608" height="309" loading="lazy"></span>
     <span>glamprock.eu · Sculptural glamping cabins for Europe</span>
     <span>Images are visualisations of the design.</span>
     <span><a href="/imprint.html">Legal notice</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
